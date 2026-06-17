@@ -10,17 +10,25 @@ S="${WORKDIR}/python-${PV}-docs-texinfo"
 
 SLOT="0"
 KEYWORDS="~alpha amd64 arm arm64 ~hppa ~m68k ~mips ppc ppc64 ~s390 ~sparc x86"
-IUSE="pdf html plaintext"
+IUSE="html plaintext"
 
 RDEPEND="sys-apps/texinfo"
 
 BDEPEND="${RDEPEND}"
 
 src_compile() {
-	emake info $(usev pdf 'pdf') $(usev html 'html') $(usev plaintext 'plaintext')
+	emake info $(usev html 'html') $(usev plaintext 'plaintext')
 }
 
 src_install() {
+	if use html ; then
+		DOCS+= (python.html)
+	fi
+
+	if use plaintext ; then
+		DOCS+= (python.txt)
+	fi
+
 	# TODO also install pdf, html and txt files
 	emake infodir="${ED}/usr/share/info" install-info
 
