@@ -22,11 +22,11 @@ src_compile() {
 
 src_install() {
 	if use html ; then
-		DOCS+= (python.html)
+		dodoc python.html
 	fi
 
 	if use plaintext ; then
-		DOCS+= (python.txt)
+		dodoc python.txt
 	fi
 
 	# TODO also install pdf, html and txt files
